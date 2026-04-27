@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Манипуляция — медиапортал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #111;
+            background: #fafafa;
+        }
+        /* Header */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.25rem 2.5rem;
+            border-bottom: 1px solid #eee;
+            position: sticky; top: 0;
+            background: rgba(250,250,250,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .header-left { display: flex; align-items: center; gap: 3rem; flex: 1; }
+        .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; }
+        .logo span { color: #6366f1; }
+        .section-title {
+            font-size: 0.95rem; font-weight: 500; color: #666;
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .header-right { display: flex; align-items: center; gap: 1.5rem; }
+        .cat-tabs { display: flex; gap: 0.5rem; }
+        .cat-tab {
+            padding: 0.6rem 1.25rem; border: none; border-radius: 6px;
+            background: transparent; color: #666;
+            font-weight: 500; cursor: pointer;
+            transition: all 0.2s; font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+        .cat-tab:hover { background: #f0f0f0; color: #333; }
+        .cat-tab.active {
+            background: #6366f1; color: white;
+        }
+        .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+        .icon-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid #ddd; background: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: #666; font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover { border-color: #6366f1; color: #6366f1; }
+        .subscribe-btn {
+            padding: 0.6rem 1.5rem; background: #6366f1; color: white;
+            border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; font-size: 0.9rem;
+        }
+        .subscribe-btn:hover { background: #5555dd; }
+        /* Main content */
+        main { padding: 2rem 2.5rem; max-width: 1600px; margin: 0 auto; }
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 1.5rem;
+        }
+        @media (max-width: 1400px) { .masonry-grid { column-count: 3; } }
+        @media (max-width: 1000px) { .masonry-grid { column-count: 2; } }
+        @media (max-width: 600px) { .masonry-grid { column-count: 1; } }
+        /* Card */
+        .card {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        .card-img-wrapper {
+            position: relative; overflow: hidden;
+        }
+        .card-img {
+            width: 100%; display: block;
+            transition: transform 0.4s;
+        }
+        .card:hover .card-img { transform: scale(1.05); }
+        .card-tag {
+            position: absolute; top: 12px; left: 12px;
+            padding: 0.4rem 0.9rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 6px;
+            font-size: 0.75rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            color: #6366f1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card-body { padding: 1.25rem; }
+        .card-category {
+            font-size: 0.7rem; font-weight: 600;
+            color: #888; text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 0.5rem;
+        }
+        .card h3 {
+            font-size: 1.15rem; font-weight: 600;
+            line-height: 1.3; margin-bottom: 0.5rem;
+            color: #111;
+        }
+        .card p {
+            color: #666; font-size: 0.9rem; line-height: 1.5;
+            display: -webkit-box; -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card-meta {
+            display: flex; align-items: center; gap: 1rem;
+            margin-top: 0.75rem; font-size: 0.8rem; color: #999;
+        }
+        .card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+        .card-meta .dot { width: 4px; height: 4px; background: #ddd; border-radius: 50%; }
+        /* Footer */
+        footer {
+            text-align: center; padding: 3rem 2rem;
+            border-top: 1px solid #eee; color: #888;
+            font-size: 0.9rem;
+        }
+        /* Mobile */
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            .header-left { gap: 1rem; flex-direction: column; align-items: flex-start; }
+            .cat-tabs { flex-wrap: wrap; }
+            .cat-tab { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            main { padding: 1.5rem 1rem; }
+            .masonry-grid { column-gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="logo">Манипуляция<span>.</span></div>
+            <div class="section-title" id="section-title">Все материалы</div>
+        </div>
+        <div class="header-right">
+            <nav class="cat-tabs">
+                <button class="cat-tab active" data-category="all">Все</button>
+                <button class="cat-tab" data-category="juggling">Жонглирование</button>
+                <button class="cat-tab" data-category="circus">Цирк</button>
+                <button class="cat-tab" data-category="extreme">Экстрим</button>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" title="Поиск">🔍</button>
+                <button class="icon-btn" title="Избранное">♡</button>
+                <button class="subscribe-btn">Подписаться</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main>
+        <div class="masonry-grid" id="grid">
+            <!-- Cards injected by JS -->
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Манипуляция — медиа о движении, мастерстве и адреналине</p>
+    </footer>
+
+    <script>
+        const titles = {
+            all: 'Все материалы',
+            juggling: 'Жонглирование',
+            circus: 'Цирк',
+            extreme: 'Экстрим'
+        };
+
+        const articles = [
+            { id: 1, category: 'juggling', tag: 'Жонглирование', title: 'Как научиться жонглировать тремя мячами за неделю', excerpt: 'Пошаговый гид для начинающих: от базовых бросков до сложных комбинаций. Разбираем технику, упражнения и частые ошибки.', image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600', height: 250 },
+            { id: 2, category: 'juggling', tag: 'Жонглирование', title: 'Контактая жонглировка: физика шара', excerpt: 'Как работает центробежная сила и как ею управлять. Практические советы от профессионалов.', image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600', height: 320 },
+            { id: 3, category: 'circus', tag: 'Цирк', title: 'Воздушная гимнастика: сила и грация на высоте', excerpt: 'Тренировки на трапеции, ткали и кольцах — как начать и чего ожидать. История и безопасность.', image: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=600', height: 280 },
+            { id: 4, category: 'circus', tag: 'Цирк', title: 'Цирк будущего: технологии меняют традиции', excerpt: 'Проекционные mapping, дроны и интерактивные инсталляции в современном цирке.', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600', height: 300 },
+            { id: 5, category: 'extreme', tag: 'Экстрим', title: 'Паркур: философия движения и преодоления', excerpt: 'Как городская среда становится полигоном для тренировки тела и ума. Психология и техники.', image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600', height: 260 },
+            { id: 6, category: 'extreme', tag: 'Экстрим', title: 'BMX-фристайл: первые трюки на велосипеде', excerpt: 'От прыжков на полупандусе до первых флипов — пошаговый разбор с видео.', image: 'https://images.unsplash.com/photo-1541625592326-90a859a9b820?auto=format&fit=crop&w=600', height: 340 },
+            { id: 7, category: 'juggling', tag: 'Жонглирование', title: 'История жонглирования: от древнего Египта до цирка', excerpt: 'Удивительное путешествие через тысячелетия искусства удержания нескольких предметов.', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600', height: 290 },
+            { id: 8, category: 'circus', tag: 'Цирк', title: 'Животные в цирке: этические вопросы и альтернативы', excerpt: 'Обсуждаем будущее цирков без животных и какие шоу их заменяют.', image: 'https://images.unsplash.com/photo-1533701619254-43e67ba4d3a6?auto=format&fit=crop&w=600', height: 310 },
+            { id: 9, category: 'extreme', tag: 'Экстрим', title: 'Сноуборд: erste turns в глубоком снегу', excerpt: 'Как безопасно начать, выбрать снаряжение и сделать первый поворот на склоне.', image: 'https://images.unsplash.com/photo-160aves-1569683859038-8c71452a6fc0?auto=format&fit=crop&w=600', height: 270 }
+        ];
+
+        // Apply random heights for masonry effect
+        articles.forEach(a => {
+            if (!a.height) a.height = 250 + Math.floor(Math.random() * 100);
+        });
+
+        function renderArticles(category = 'all') {
+            document.getElementById('section-title').textContent = titles[category];
+            const grid = document.getElementById('grid');
+            const filtered = category === 'all' ? articles : articles.filter(a => a.category === category);
+
+            grid.innerHTML = filtered.map(article => `
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="${article.image}" alt="${article.title}" class="card-img" style="height: ${article.height}px; object-fit: cover;">
+                        <span class="card-tag">${article.tag}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-category">${article.category === 'juggling' ? 'Жонглирование' : article.category === 'circus' ? 'Цирк' : 'Экстрим'}</div>
+                        <h3>${article.title}</h3>
+                        <p>${article.excerpt}</p>
+                        <div class="card-meta">
+                            <span>📖 5–7 мин</span>
+                            <span class="dot"></span>
+                            <span>🟢 Начальный</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.cat-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderArticles(btn.dataset.category);
+            });
+        });
+
+        renderArticles();
+    </script>
+</body>
+</html>
